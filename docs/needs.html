@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050509">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JP Needs">
+<link rel="apple-touch-icon" href="needs-icon.png">
+<title>JP Needs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root { --bg:#050509; --panel:#15151c; --yellow:#feda00; --red:#b3121b; --grey:#a8a8a8; }
+* { box-sizing:border-box; }
+html { background:var(--bg); -webkit-text-size-adjust:100%; }
+body { margin:0; color:#fff; font-family:Inter,system-ui,sans-serif; }
+header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:3px solid var(--yellow);
+  padding:calc(env(safe-area-inset-top) + 10px) 14px 12px; }
+h1, .card p, .count { font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; }
+h1 { margin:0; font-size:30px; line-height:1; letter-spacing:1px; }
+.kicker { margin:0 0 2px; color:var(--yellow); font:600 13px "Barlow Condensed",sans-serif;
+  letter-spacing:3px; text-transform:uppercase; }
+.title { display:flex; justify-content:space-between; align-items:flex-end; gap:8px; }
+.count { margin:0; color:var(--yellow); font-size:17px; font-weight:600; text-align:right; }
+.controls { display:grid; gap:8px; margin-top:10px; }
+/* 16px or more stops iOS zooming in on focus */
+input, select { width:100%; height:42px; padding:0 12px; border:1px solid #333; border-radius:8px;
+  background:var(--panel); color:#fff; font:400 16px Inter,system-ui,sans-serif; }
+input:focus, select:focus { outline:2px solid var(--yellow); outline-offset:0; }
+main { max-width:520px; margin:0 auto;
+  padding:16px 14px calc(env(safe-area-inset-bottom) + 24px); }
+ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 14px;
+  margin:0; padding:0; list-style:none; }
+.card { position:relative; }
+.card[hidden] { display:none; }
+.art { position:relative; aspect-ratio:400/559; overflow:hidden; border-radius:9px;
+  background:var(--panel); border:1px solid rgb(255 255 255 / 16%); }
+.art span { position:absolute; inset:0; display:grid; place-items:center; padding:10px;
+  color:var(--grey); text-align:center; }
+.art img { position:relative; display:block; width:100%; height:100%; object-fit:cover; }
+.need { position:absolute; top:-7px; right:-6px; min-width:36px; height:36px; display:grid;
+  place-items:center; border-radius:18px; background:var(--yellow); color:#08080c;
+  border:3px solid var(--bg); font:700 19px Inter,system-ui,sans-serif; }
+.card p { margin:6px 0 0; font-size:16px; font-weight:600; line-height:1.1; text-align:center; }
+.card small { display:block; margin-top:2px; color:var(--grey); font:400 11px Inter,system-ui,sans-serif; }
+.empty { text-align:center; color:var(--grey); padding:40px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <div><p class="kicker">Jurassic Park TCG</p><h1>Cards I Need</h1></div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search Cards" aria-label="Search Cards"
+      autocomplete="off" autocorrect="off" enterkeyhint="search">
+    <select id="set" aria-label="Set">
+      <option value="">All Sets</option>
+      <option value="BS01">BS01 · Outland Predator</option>
+      <option value="EX01">EX01 · Raptor Strike</option>
+      <option value="ST01">ST01 · When Dinosaurs Ruled the Earth</option>
+      <option value="ST02">ST02 · The Gate Is Open</option>
+      <option value="PROMO">Promo Cards</option>
+    </select>
+  </div>
+</header>
+<main>
+  <ul>
+<li class="card" data-sets="BS01" data-search="spinosaurus [flame] bs01-001" data-need="2"><div class="art"><span>Spinosaurus [Flame]</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-001.webp" alt="Spinosaurus [Flame]" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Spinosaurus [Flame]<small>BS01-001</small></p></li>
+<li class="card" data-sets="BS01" data-search="carcharodontosaurus bs01-015" data-need="1"><div class="art"><span>Carcharodontosaurus</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-015.webp" alt="Carcharodontosaurus" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Carcharodontosaurus<small>BS01-015</small></p></li>
+<li class="card" data-sets="BS01" data-search="pachyrhinosaurus bs01-020" data-need="1"><div class="art"><span>Pachyrhinosaurus</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-020.webp" alt="Pachyrhinosaurus" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Pachyrhinosaurus<small>BS01-020</small></p></li>
+<li class="card" data-sets="BS01 PROMO" data-search="triceratops [female] bs01-021" data-need="4"><div class="art"><span>Triceratops [Female]</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-021.webp" alt="Triceratops [Female]" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 4">4</b><p>Triceratops [Female]<small>BS01-021</small></p></li>
+<li class="card" data-sets="BS01" data-search="tyrannosaurus rex [alpha] bs01-041" data-need="3"><div class="art"><span>Tyrannosaurus rex [Alpha]</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-041.webp" alt="Tyrannosaurus rex [Alpha]" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 3">3</b><p>Tyrannosaurus rex [Alpha]<small>BS01-041</small></p></li>
+<li class="card" data-sets="BS01" data-search="utahraptor bs01-047" data-need="1"><div class="art"><span>Utahraptor</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-047.webp" alt="Utahraptor" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Utahraptor<small>BS01-047</small></p></li>
+<li class="card" data-sets="BS01" data-search="giganotosaurus bs01-049" data-need="1"><div class="art"><span>Giganotosaurus</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-049.webp" alt="Giganotosaurus" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Giganotosaurus<small>BS01-049</small></p></li>
+<li class="card" data-sets="BS01" data-search="troodon pectinodon bs01-053" data-need="2"><div class="art"><span>Troodon pectinodon</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-053.webp" alt="Troodon pectinodon" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Troodon pectinodon<small>BS01-053</small></p></li>
+<li class="card" data-sets="BS01" data-search="pteranodon bs01-060" data-need="1"><div class="art"><span>Pteranodon</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-060.webp" alt="Pteranodon" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Pteranodon<small>BS01-060</small></p></li>
+<li class="card" data-sets="BS01" data-search="cearadactylus bs01-061" data-need="4"><div class="art"><span>Cearadactylus</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-061.webp" alt="Cearadactylus" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 4">4</b><p>Cearadactylus<small>BS01-061</small></p></li>
+<li class="card" data-sets="BS01" data-search="plesiosaurus bs01-069" data-need="3"><div class="art"><span>Plesiosaurus</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-069.webp" alt="Plesiosaurus" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 3">3</b><p>Plesiosaurus<small>BS01-069</small></p></li>
+<li class="card" data-sets="BS01" data-search="cameroceras bs01-072" data-need="2"><div class="art"><span>Cameroceras</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-072.webp" alt="Cameroceras" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Cameroceras<small>BS01-072</small></p></li>
+<li class="card" data-sets="BS01" data-search="kronosaurus bs01-074" data-need="1"><div class="art"><span>Kronosaurus</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-074.webp" alt="Kronosaurus" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Kronosaurus<small>BS01-074</small></p></li>
+<li class="card" data-sets="BS01" data-search="excavation work bs01-090" data-need="1"><div class="art"><span>Excavation Work</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-090.webp" alt="Excavation Work" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Excavation Work<small>BS01-090</small></p></li>
+<li class="card" data-sets="BS01" data-search="dr. grant&#x27;s hat bs01-091" data-need="1"><div class="art"><span>Dr. Grant&#x27;s Hat</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-091.webp" alt="Dr. Grant&#x27;s Hat" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Dr. Grant&#x27;s Hat<small>BS01-091</small></p></li>
+<li class="card" data-sets="BS01" data-search="dr. henry wu bs01-093" data-need="1"><div class="art"><span>Dr. Henry Wu</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/BS01-093.webp" alt="Dr. Henry Wu" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Dr. Henry Wu<small>BS01-093</small></p></li>
+<li class="card" data-sets="EX01" data-search="m-raptor ex01-001" data-need="3"><div class="art"><span>M-Raptor</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/EX01-001.webp" alt="M-Raptor" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 3">3</b><p>M-Raptor<small>EX01-001</small></p></li>
+<li class="card" data-sets="EX01" data-search="velociraptor [night] ex01-002" data-need="1"><div class="art"><span>Velociraptor [Night]</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/EX01-002.webp" alt="Velociraptor [Night]" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Velociraptor [Night]<small>EX01-002</small></p></li>
+<li class="card" data-sets="EX01" data-search="spinosaurus [jungle] ex01-003" data-need="2"><div class="art"><span>Spinosaurus [Jungle]</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/EX01-003.webp" alt="Spinosaurus [Jungle]" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Spinosaurus [Jungle]<small>EX01-003</small></p></li>
+<li class="card" data-sets="EX01" data-search="baryonyx [snapper] ex01-012" data-need="3"><div class="art"><span>Baryonyx [Snapper]</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/EX01-012.webp" alt="Baryonyx [Snapper]" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 3">3</b><p>Baryonyx [Snapper]<small>EX01-012</small></p></li>
+<li class="card" data-sets="EX01" data-search="amargasaurus ex01-013" data-need="2"><div class="art"><span>Amargasaurus</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/EX01-013.webp" alt="Amargasaurus" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Amargasaurus<small>EX01-013</small></p></li>
+<li class="card" data-sets="EX01" data-search="tyrannosaurus rex [bull] ex01-022" data-need="2"><div class="art"><span>Tyrannosaurus rex [BULL]</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/EX01-022.webp" alt="Tyrannosaurus rex [BULL]" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Tyrannosaurus rex [BULL]<small>EX01-022</small></p></li>
+<li class="card" data-sets="EX01" data-search="geosternbergia ex01-033" data-need="1"><div class="art"><span>Geosternbergia</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/EX01-033.webp" alt="Geosternbergia" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Geosternbergia<small>EX01-033</small></p></li>
+<li class="card" data-sets="EX01 PROMO" data-search="tour vehicle ex01-043" data-need="1"><div class="art"><span>Tour Vehicle</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/EX01-043.webp" alt="Tour Vehicle" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Tour Vehicle<small>EX01-043</small></p></li>
+<li class="card" data-sets="EX01" data-search="flipped tour vehicle ex01-049" data-need="1"><div class="art"><span>Flipped Tour Vehicle</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/EX01-049.webp" alt="Flipped Tour Vehicle" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Flipped Tour Vehicle<small>EX01-049</small></p></li>
+<li class="card" data-sets="ST01 PROMO" data-search="tyrannosaurus rex st01-001" data-need="1"><div class="art"><span>Tyrannosaurus rex</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST01-001.webp" alt="Tyrannosaurus rex" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Tyrannosaurus rex<small>ST01-001</small></p></li>
+<li class="card" data-sets="ST01" data-search="baryonyx st01-002" data-need="2"><div class="art"><span>Baryonyx</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST01-002.webp" alt="Baryonyx" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Baryonyx<small>ST01-002</small></p></li>
+<li class="card" data-sets="ST01" data-search="triceratops st01-008" data-need="2"><div class="art"><span>Triceratops</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST01-008.webp" alt="Triceratops" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Triceratops<small>ST01-008</small></p></li>
+<li class="card" data-sets="ST01" data-search="impact tremor of t.rex st01-014" data-need="2"><div class="art"><span>Impact Tremor of T.rex</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST01-014.webp" alt="Impact Tremor of T.rex" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Impact Tremor of T.rex<small>ST01-014</small></p></li>
+<li class="card" data-sets="ST01 PROMO" data-search="objects in mirror are closer than they appear st01-016" data-need="1"><div class="art"><span>Objects in mirror are closer than they appear</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST01-016.webp" alt="Objects in mirror are closer than they appear" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Objects in mirror are closer than they appear<small>ST01-016</small></p></li>
+<li class="card" data-sets="ST01" data-search="dr. ellie sattler st01-020" data-need="2"><div class="art"><span>Dr. Ellie Sattler</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST01-020.webp" alt="Dr. Ellie Sattler" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Dr. Ellie Sattler<small>ST01-020</small></p></li>
+<li class="card" data-sets="ST01" data-search="dr. john hammond st01-021" data-need="2"><div class="art"><span>Dr. John Hammond</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST01-021.webp" alt="Dr. John Hammond" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Dr. John Hammond<small>ST01-021</small></p></li>
+<li class="card" data-sets="ST01" data-search="dr. sarah harding st01-022" data-need="3"><div class="art"><span>Dr. Sarah Harding</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST01-022.webp" alt="Dr. Sarah Harding" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 3">3</b><p>Dr. Sarah Harding<small>ST01-022</small></p></li>
+<li class="card" data-sets="ST02" data-search="spinosaurus st02-001" data-need="2"><div class="art"><span>Spinosaurus</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST02-001.webp" alt="Spinosaurus" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Spinosaurus<small>ST02-001</small></p></li>
+<li class="card" data-sets="ST02" data-search="concavenator st02-005" data-need="2"><div class="art"><span>Concavenator</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST02-005.webp" alt="Concavenator" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Concavenator<small>ST02-005</small></p></li>
+<li class="card" data-sets="ST02" data-search="inland pteranodon st02-009" data-need="2"><div class="art"><span>Inland Pteranodon</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST02-009.webp" alt="Inland Pteranodon" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Inland Pteranodon<small>ST02-009</small></p></li>
+<li class="card" data-sets="ST02" data-search="flare st02-015" data-need="2"><div class="art"><span>Flare</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST02-015.webp" alt="Flare" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Flare<small>ST02-015</small></p></li>
+<li class="card" data-sets="ST02" data-search="night vision goggles st02-017" data-need="2"><div class="art"><span>Night Vision Goggles</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST02-017.webp" alt="Night Vision Goggles" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Night Vision Goggles<small>ST02-017</small></p></li>
+<li class="card" data-sets="ST02 PROMO" data-search="dr. alan grant st02-020" data-need="1"><div class="art"><span>Dr. Alan Grant</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST02-020.webp" alt="Dr. Alan Grant" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Dr. Alan Grant<small>ST02-020</small></p></li>
+<li class="card" data-sets="ST02" data-search="robert muldoon st02-021" data-need="2"><div class="art"><span>Robert Muldoon</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST02-021.webp" alt="Robert Muldoon" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 2">2</b><p>Robert Muldoon<small>ST02-021</small></p></li>
+<li class="card" data-sets="ST02" data-search="dr. ian malcolm st02-022" data-need="3"><div class="art"><span>Dr. Ian Malcolm</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/ST02-022.webp" alt="Dr. Ian Malcolm" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 3">3</b><p>Dr. Ian Malcolm<small>ST02-022</small></p></li>
+<li class="card" data-sets="PROMO" data-search="tyrannosaurus rex [harbor] ex02-002" data-need="1"><div class="art"><span>Tyrannosaurus rex [Harbor]</span><img src="https://cdn.jurassicparktcg.com/cards/thumb/EX02-002_pm1.webp" alt="Tyrannosaurus rex [Harbor]" loading="lazy" onerror="this.remove()"></div><b class="need" aria-label="Need 1">1</b><p>Tyrannosaurus rex [Harbor]<small>EX02-002_pm1</small></p></li>
+  </ul>
+  <p class="empty" id="empty" hidden>No cards needed here.</p>
+</main>
+<script>
+const search = document.getElementById('search');
+const set = document.getElementById('set');
+const cards = [...document.querySelectorAll('.card')];
+function filter() {
+  const text = search.value.trim().toLowerCase();
+  let shown = 0, copies = 0;
+  for (const card of cards) {
+    const match = card.dataset.search.includes(text) &&
+      (!set.value || card.dataset.sets.split(' ').includes(set.value));
+    card.hidden = !match;
+    if (match) { shown++; copies += Number(card.dataset.need); }
+  }
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  document.getElementById('count').innerHTML =
+    `${plural(shown, 'card')}<br>${plural(copies, 'copy').replace('copys', 'copies')}`;
+  document.getElementById('empty').hidden = shown > 0;
+}
+search.addEventListener('input', filter);
+search.addEventListener('keydown', e => { if (e.key === 'Enter') search.blur(); });
+set.addEventListener('change', () => { filter(); window.scrollTo(0, 0); });
+filter();
+</script>
+</body>
+</html>
